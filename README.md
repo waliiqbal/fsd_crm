@@ -4,6 +4,7 @@ Plots ki installments, staff aur monthly hisaab ka CRM. Yeh build Phase 1 aur Ph
 
 - `backend/`: NestJS + MongoDB
 - `frontend/`: React (Vite), mobile first
+- `docs/requirements.md`: saari requirements aur build phases
 
 ## Kya ready hai
 
