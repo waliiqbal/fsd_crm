@@ -78,7 +78,7 @@ function ChooseCustomer({ chosen, onChoose }: { chosen: CustomerRow | null; onCh
   if (chosen) {
     return (
       <div className="between">
-        <span><b>{chosen.name}</b> <span className="muted">{phoneText(chosen.phone)} · {chosen.plots.join(', ')}</span></span>
+        <span><b><bdi>{chosen.name}</bdi></b> <span className="muted">{phoneText(chosen.phone)} · {chosen.plots.join(', ')}</span></span>
         <button type="button" className="link" onClick={() => onChoose(null)}>Change</button>
       </div>
     );

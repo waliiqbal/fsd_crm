@@ -8,7 +8,7 @@ Plots ki installments, staff aur monthly hisaab ka CRM. Yeh build Phase 1 aur Ph
 ## Kya ready hai
 
 **Phase 1:** login, teen business (Plots, Rent, Farm House), staff (login email par jata hai), settings.
-**Phase 2:** plot sale, installment plan, har installment ki alag slip, owner ka Approve / Reject, plot list, customer page, carry forward aur monthly dashboard.
+**Phase 2:** plot sale, installment plan, har installment ki alag slip, owner ka Approve / Reject, plot list, customer page, carry forward aur monthly dashboard. Office ki paper receipt jaisi Urdu slip aur khata, dono print aur PDF ke sath. Receipt ka header, address aur phone Settings mein likhein.
 
 Late fee, cancel, restore, Rent aur Farm House ke screens abhi nahi hain.
 
@@ -49,5 +49,7 @@ For developers. The money rules live in `backend/src/plots/schedule.ts`; the wri
 - Unique indexes stop a plot being sold twice, an installment being collected twice and a transaction ID being used twice.
 - The oldest unpaid installment is always collected first. The client sends the months it showed, and the server refuses them if they are no longer the oldest.
 - Dashboard: `total = received + pending + remaining`, and what remains in one month is the carry forward of the next. A payment counts in the month of its payment date. Plot advances and early installments are shown separately.
+- The khata counts down from the installment total, one line per slip that was not rejected. It is worked out on each request, never stored.
+- Receipts and the khata are laid out at one fixed width (`frontend/src/components/Paper.tsx`) and scaled for the screen, so print and PDF look the same from a phone.
 - Access is checked on the server on every request (`backend/src/auth/access.guard.ts`).
 - Uploaded files are private in Cloudinary and open through links that last five minutes.

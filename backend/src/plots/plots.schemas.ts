@@ -51,6 +51,8 @@ export class PlotSale {
   @Prop({ required: true }) firstMonth: string;
   @Prop() ledgerPage?: string;
   @Prop() reference?: string;
+  /** Price per marla, as written in the khata. */
+  @Prop() rate?: number;
   @Prop({ type: [{ label: String, amount: Number }], _id: false, default: [] })
   extras: { label: string; amount: number }[];
   @Prop({ type: [ref('StoredFile')], default: [] }) documentIds: Types.ObjectId[];

@@ -1,7 +1,6 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types, type QueryFilter } from 'mongoose';
-import { monthsBetween } from '../common/dates.js';
 import type { StoredFile } from '../files/file.schema.js';
 import type { User } from '../users/user.schema.js';
 import { paginate } from './paging.js';
@@ -97,8 +96,6 @@ export class SlipsService {
       slipNo: slip.slipNo,
       kind: slip.kind,
       month: slip.month,
-      installmentNo: slip.month ? monthsBetween(slip.saleId.firstMonth, slip.month) + 1 : null,
-      installmentCount: slip.saleId.installmentCount,
       amount: slip.amount,
       paidOn: slip.paidOn,
       plot: plotOf(slip.saleId),

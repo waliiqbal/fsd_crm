@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addMonths, monthsBetween } from '../src/common/dates.js';
 import { normalizePhone, normalizePlotNo } from '../src/common/normalize.js';
-import { installmentTotal, monthSummary, unpaidMonths, type LiveSlip } from '../src/plots/schedule.js';
+import { installmentTotal, khataRows, monthSummary, unpaidMonths, type LiveSlip } from '../src/plots/schedule.js';
 
 const sale = { advance: 200_000, installmentCount: 40, monthlyInstallment: 25_000, firstMonth: '2026-09' };
 const slip = (month: string, paidOn: string, status: 'pending' | 'approved' = 'approved'): LiveSlip => ({
@@ -51,6 +51,19 @@ test('nothing is due before the first installment or after the last', () => {
 
 test('the oldest unpaid installment comes first, also after a rejection in the middle', () => {
   assert.deepEqual(unpaidMonths(sale, [slip('2026-09', '2026-09-10'), slip('2026-11', '2026-11-10')]).slice(0, 2), ['2026-10', '2026-12']);
+});
+
+test('the khata counts down from the total in the order the money came', () => {
+  const rows = khataRows(1_200_000, [
+    { ...slip('2026-10', '2026-10-05', 'pending'), slipNo: 1003 },
+    { ...slip('2026-09', '2026-10-05'), slipNo: 1002 },
+    { kind: 'advance', month: null, amount: 200_000, paidOn: '2026-09-01', status: 'approved', slipNo: 1001 },
+  ]);
+  assert.deepEqual(rows.map((row) => [row.slipNo, row.before, row.after, row.pending]), [
+    [1001, 1_200_000, 1_000_000, false],
+    [1002, 1_000_000, 975_000, false],
+    [1003, 975_000, 950_000, true],
+  ]);
 });
 
 test('months cross the year end', () => {

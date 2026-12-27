@@ -8,6 +8,7 @@ import { ComingSoon } from './pages/ComingSoon';
 import { CustomerPage } from './pages/CustomerPage';
 import { Customers } from './pages/Customers';
 import { Dashboard } from './pages/Dashboard';
+import { KhataPage } from './pages/KhataPage';
 import { Layout } from './pages/Layout';
 import { Login } from './pages/Login';
 import { NewSale } from './pages/NewSale';
@@ -85,6 +86,7 @@ export function App() {
               <Route path="plots" element={<Plots />} />
               <Route path="plots/sell" element={<NewSale />} />
               <Route path="sales/:id" element={<SalePage />} />
+              <Route path="sales/:id/khata" element={<KhataPage />} />
               <Route path="customers" element={<Customers />} />
               <Route path="customers/:id" element={<CustomerPage />} />
               <Route path="slips" element={<Slips />} />

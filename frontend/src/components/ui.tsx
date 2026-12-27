@@ -14,6 +14,7 @@ const ICONS = {
   minus: 'M5 12h14',
   print: 'M6 9V3h12v6M6 17H3v-7h18v7h-3M6 14h12v7H6z',
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5L21 21',
+  download: 'M12 4v12M7 11l5 5 5-5M4 20h16',
   check: 'M4 12.5l5 5L20 6.5',
   close: 'M6 6l12 12M18 6L6 18',
   upload: 'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',

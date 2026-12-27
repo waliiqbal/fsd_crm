@@ -15,12 +15,13 @@ export interface SaleForm {
   saleDate: string;
   ledgerPage: string;
   reference: string;
+  rate: string;
   extras: { label: string; amount: string }[];
 }
 
 export const newSaleForm = (): SaleForm => ({
   phase: '1', type: 'plot', plotNo: '', area: '', actualPrice: '', advance: '', installmentCount: '', monthlyInstallment: '',
-  firstMonth: addMonths(thisMonth(), 1), saleDate: today(), ledgerPage: '', reference: '', extras: [],
+  firstMonth: addMonths(thisMonth(), 1), saleDate: today(), ledgerPage: '', reference: '', rate: '', extras: [],
 });
 
 export const formOfSale = (sale: Sale): SaleForm => ({
@@ -36,6 +37,7 @@ export const formOfSale = (sale: Sale): SaleForm => ({
   saleDate: sale.saleDate,
   ledgerPage: sale.ledgerPage ?? '',
   reference: sale.reference ?? '',
+  rate: String(sale.rate ?? ''),
   extras: sale.extras.map((extra) => ({ label: extra.label, amount: String(extra.amount) })),
 });
 
@@ -44,6 +46,7 @@ export const saleBody = (form: SaleForm) => ({
   phase: Number(form.phase),
   actualPrice: Number(form.actualPrice),
   advance: Number(form.advance),
+  rate: Number(form.rate) || undefined,
   installmentCount: Number(form.installmentCount),
   monthlyInstallment: Number(form.monthlyInstallment),
   extras: form.extras
@@ -74,6 +77,7 @@ export function SaleFields({ form, onChange }: { form: SaleForm; onChange: (form
           />
           <TextField en="Area" ur="رقبہ" value={form.area} onChange={set('area')} placeholder="5 marla" />
           <NumberField en="Actual price" ur="اصل قیمت" value={form.actualPrice} onChange={set('actualPrice')} required />
+          <NumberField en="Rate per marla (optional)" ur="ریٹ" value={form.rate} onChange={set('rate')} />
           <TextField en="Sale date" ur="تاریخ" type="date" max={today()} value={form.saleDate} onChange={set('saleDate')} required />
           <TextField en="Ledger page (optional)" ur="کھاتہ صفحہ" value={form.ledgerPage} onChange={set('ledgerPage')} />
           <TextField en="Reference (optional)" ur="معرفت" value={form.reference} onChange={set('reference')} />

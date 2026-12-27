@@ -47,6 +47,7 @@ export class CreateSaleDto {
 
   @EmptyToUndefined() @Trim() @IsOptional() @IsString() @MaxLength(20) ledgerPage?: string;
   @EmptyToUndefined() @Trim() @IsOptional() @IsString() @MaxLength(80) reference?: string;
+  @IsOptional() @IsInt() @Min(1) @Max(MAX_MONEY) rate?: number;
   @IsArray() @ArrayMaxSize(20) @ValidateNested({ each: true }) @Type(() => ExtraDto) extras: ExtraDto[];
   @IsArray() @ArrayMaxSize(30) @IsMongoId({ each: true }) documentIds: string[];
 
@@ -72,6 +73,7 @@ export class UpdateSaleDto {
   @Matches(DATE_RE) saleDate: string;
   @Trim() @IsString() @MaxLength(20) ledgerPage: string;
   @Trim() @IsString() @MaxLength(80) reference: string;
+  @IsOptional() @IsInt() @Min(1) @Max(MAX_MONEY) rate?: number;
   @IsArray() @ArrayMaxSize(20) @ValidateNested({ each: true }) @Type(() => ExtraDto) extras: ExtraDto[];
 }
 

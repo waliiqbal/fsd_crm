@@ -25,6 +25,10 @@ export interface StaffLogin {
 export interface Settings {
   businessName: string;
   businessNameUrdu: string;
+  receiptTitle: string;
+  receiptTitleEnd: string;
+  companyName: string;
+  companyTagline: string;
   address: string;
   phone: string;
   receiptTerms: string;
@@ -131,8 +135,6 @@ export interface PrintedSlip {
   slipNo: number;
   kind: PaymentKind;
   month: string | null;
-  installmentNo: number | null;
-  installmentCount: number;
   amount: number;
   paidOn: string;
   plot: PlotInfo;
@@ -163,6 +165,7 @@ export interface Sale {
   firstMonth: string;
   ledgerPage?: string;
   reference?: string;
+  rate?: number;
   extras: Extra[];
   status: 'active' | 'completed';
   progress: Progress;
@@ -177,6 +180,7 @@ export interface Sale {
     paidOn: string | null;
   }[];
   slips: Slip[];
+  khata: { slipNo: number; paidOn: string; amount: number; before: number; after: number; pending: boolean }[];
   documents: FileRef[];
 }
 

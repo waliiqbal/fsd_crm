@@ -19,6 +19,9 @@ export const dateName = (date: string): string => `${Number(date.slice(8))} ${mo
 /** 22-12-2026, as on the paper slip. */
 export const slipDate = (date: string): string => date.split('-').reverse().join('-');
 
+/** 22-12-26, as in the khata. */
+export const khataDate = (date: string): string => slipDate(date.slice(2));
+
 export const phoneText = (phone: string): string => (/^03\d{9}$/.test(phone) ? `${phone.slice(0, 4)}-${phone.slice(4)}` : phone);
 export const cnicText = (cnic: string): string => `${cnic.slice(0, 5)}-${cnic.slice(5, 12)}-${cnic.slice(12)}`;
 

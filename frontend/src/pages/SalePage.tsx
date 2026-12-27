@@ -42,7 +42,7 @@ export function SalePage() {
         </div>
         <div>
           <Link className="name-lg" to={`/customers/${customer.id}`}>{customer.name}</Link>
-          <div className="muted">{customer.fatherName && `s/o ${customer.fatherName} · `}<a href={`tel:${customer.phone}`}>{phoneText(customer.phone)}</a></div>
+          <div className="muted">{customer.fatherName && <>s/o <bdi>{customer.fatherName}</bdi> · </>}<a href={`tel:${customer.phone}`}>{phoneText(customer.phone)}</a></div>
         </div>
         <ProgressBar progress={progress} />
         <div><b>{progress.paidCount} / {progress.installmentCount}</b> installments paid{progress.pendingCount > 0 && <span className="amber"> +{progress.pendingCount} pending</span>}</div>
@@ -55,6 +55,7 @@ export function SalePage() {
         <div className="btns">
           {sale.advanceDue && <button className="btn primary big" onClick={() => setOpen('advance')}><Label en="Receive advance" ur="بیعانہ وصول کریں" /></button>}
           {unpaid.length > 0 && <button className="btn primary big" onClick={() => setOpen('installments')}><Label en="Receive installment" ur="قسط وصول کریں" /></button>}
+          <Link className="btn big" to={`/sales/${sale.id}/khata`}><Icon name="slip" /><Label en="Open khata" ur="کھاتہ دیکھیں" /></Link>
         </div>
       </section>
 
@@ -66,6 +67,7 @@ export function SalePage() {
           <div><dt>Installments</dt><dd>{sale.installmentCount} × {number(sale.monthlyInstallment)}</dd></div>
           <div><dt>Above actual price</dt><dd>{rupees(sale.installmentTotal - sale.actualPrice)}</dd></div>
           {sale.ledgerPage && <div><dt>Ledger page</dt><dd>{sale.ledgerPage}</dd></div>}
+          {sale.rate && <div><dt>Rate per marla</dt><dd>{rupees(sale.rate)}</dd></div>}
           {sale.reference && <div><dt>Reference</dt><dd>{sale.reference}</dd></div>}
           {sale.extras.map((extra, index) => <div key={index}><dt>{extra.label}</dt><dd>{rupees(extra.amount)}</dd></div>)}
         </dl>

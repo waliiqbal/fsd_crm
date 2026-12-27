@@ -10,7 +10,7 @@ import { PaymentsService } from './payments.service.js';
 import { CreateSaleDto, UpdateSaleDto } from './plots.dto.js';
 import { Customer, Plot, PlotSale, PlotSlip } from './plots.schemas.js';
 import { plotCode, PlotsService } from './plots.service.js';
-import { installmentTotal, progressOf, scheduleMonths, slipTotals } from './schedule.js';
+import { installmentTotal, khataRows, progressOf, scheduleMonths, slipTotals } from './schedule.js';
 import { SlipsService } from './slips.service.js';
 
 @Injectable()
@@ -50,6 +50,7 @@ export class SalesService {
           firstMonth: dto.firstMonth,
           ledgerPage: dto.ledgerPage,
           reference: dto.reference,
+          rate: dto.rate,
           extras: dto.extras,
           documentIds: dto.documentIds.map((id) => new Types.ObjectId(id)),
           createdBy: user._id,
@@ -95,6 +96,7 @@ export class SalesService {
       firstMonth: sale.firstMonth,
       ledgerPage: sale.ledgerPage,
       reference: sale.reference,
+      rate: sale.rate,
       extras: sale.extras,
       status: sale.status,
       progress: progressOf(sale, slipTotals(live, currentMonth), currentMonth),
@@ -112,6 +114,7 @@ export class SalesService {
         };
       }),
       slips,
+      khata: khataRows(sale.installmentTotal, live),
       documents: documents.map((file) => ({ id: String(file._id), name: file.name })),
     };
   }
@@ -154,6 +157,7 @@ export class SalesService {
         firstMonth: dto.firstMonth,
         ledgerPage: dto.ledgerPage || undefined,
         reference: dto.reference || undefined,
+        rate: dto.rate,
         extras: dto.extras,
       });
       await sale.save({ session });

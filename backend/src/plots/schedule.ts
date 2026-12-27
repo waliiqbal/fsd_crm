@@ -149,3 +149,25 @@ export function monthSummary(sale: SaleTerms, slips: LiveSlip[], month: string):
   summary.total = summary.thisMonth + summary.carryForward;
   return summary;
 }
+
+export interface KhataRow {
+  slipNo: number;
+  paidOn: string;
+  amount: number;
+  /** What was left before and after this payment. */
+  before: number;
+  after: number;
+  pending: boolean;
+}
+
+/** The rows of the paper ledger: one per slip, in the order the money came, counting down from the total. */
+export function khataRows(total: number, slips: (LiveSlip & { slipNo: number })[]): KhataRow[] {
+  let left = total;
+  return [...slips]
+    .sort((a, b) => a.paidOn.localeCompare(b.paidOn) || a.slipNo - b.slipNo)
+    .map(({ slipNo, paidOn, amount, status }) => {
+      const before = left;
+      left -= amount;
+      return { slipNo, paidOn, amount, before, after: left, pending: status === 'pending' };
+    });
+}

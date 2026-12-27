@@ -21,7 +21,7 @@ export function Customers() {
             {data.items.map((customer) => (
               <Link key={customer.id} className="card" to={`/customers/${customer.id}`}>
                 <span className="name-lg">{customer.name}</span>
-                <span className="muted">{customer.fatherName && `s/o ${customer.fatherName} · `}{phoneText(customer.phone)}</span>
+                <span className="muted">{customer.fatherName && <>s/o <bdi>{customer.fatherName}</bdi> · </>}{phoneText(customer.phone)}</span>
                 <span className="between">
                   <b>{customer.plots.join(', ')}</b>
                   <span className="num"><span className="muted">Left</span> <b>{rupees(customer.remainingAmount)}</b></span>

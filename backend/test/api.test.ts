@@ -101,7 +101,15 @@ test('staff see only their own business and none of the owner pages', async () =
   await staff.get('/api/staff').expect(403);
   await staff.post('/api/staff').send(person('x_new', '03110000000', ['plots'])).expect(403);
   await staff.get('/api/settings').expect(200);
-  await staff.put('/api/settings').send({ businessName: 'X', businessNameUrdu: '', address: '', phone: '', receiptTerms: '' }).expect(403);
+  await staff.put('/api/settings').send({ businessName: 'X' }).expect(403);
+});
+
+test('the owner edits the receipt header, and everyone gets it for the slip', async () => {
+  const settings = (await owner.get('/api/settings').expect(200)).body;
+  assert.match(settings.receiptTerms, /رجسٹری کروانے/);
+  await owner.put('/api/settings').send({ ...settings, address: 'Main road', phone: '041-0000000' }).expect(200);
+  const seen = (await staff.get('/api/settings').expect(200)).body;
+  assert.deepEqual([seen.address, seen.receiptTitle], ['Main road', settings.receiptTitle]);
 });
 
 test('switching a person off or resetting the password ends their login', async () => {
@@ -202,9 +210,11 @@ test('ids sent as text are saved as real references', async () => {
 
 test('the advance gets its own slip and can be collected again after a rejection', async () => {
   const { saleId, advancePaymentId } = await sell({ advance: 200_000 });
+  assert.equal((await getSale(saleId)).khata.length, 1);
   assert.equal((await getSale(saleId)).advanceDue, false);
   await owner.post(`/api/plots/payments/${advancePaymentId}/reject`).send({ reason: 'Not in account' }).expect(204);
   assert.equal((await getSale(saleId)).advanceDue, true);
+  assert.equal((await getSale(saleId)).khata.length, 0);
   await staff.post(`/api/plots/sales/${saleId}/advance`).send({ paidOn: today(), method: 'tid' }).expect(201);
   await staff.post(`/api/plots/sales/${saleId}/advance`).send({ paidOn: today(), method: 'tid' }).expect(409);
 });
@@ -218,6 +228,8 @@ test('a sale is completed when every rupee is approved', async () => {
   }
   const sale = await getSale(saleId);
   assert.deepEqual([sale.status, sale.progress.remainingAmount], ['completed', 0]);
+  assert.equal(sale.khata.length, 3);
+  assert.deepEqual([sale.khata[0].before, sale.khata[2].after], [sale.installmentTotal, 0]);
 });
 
 test('the owner can correct a sale until slips exist', async () => {
@@ -230,7 +242,8 @@ test('the owner can correct a sale until slips exist', async () => {
   assert.equal((await staff.get(`/api/plots/list?q=${oldCode}`)).body.items[0].status, 'available');
   await pay(saleId, monthsFrom(1)).expect(201);
   await owner.put(`/api/plots/sales/${saleId}`).send({ ...body, monthlyInstallment: 1 }).expect(409);
-  await owner.put(`/api/plots/sales/${saleId}`).send({ ...body, area: '7 marla' }).expect(204);
+  await owner.put(`/api/plots/sales/${saleId}`).send({ ...body, area: '7 marla', rate: 200_000 }).expect(204);
+  assert.equal((await getSale(saleId)).rate, 200_000);
 });
 
 test('the dashboard adds up, and a customer page shows everything they own', async () => {

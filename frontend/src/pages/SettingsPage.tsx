@@ -28,11 +28,15 @@ function BusinessSettings() {
       <form className="stack" onSubmit={(event) => { event.preventDefault(); void save(async () => { setSettings(await api.put<Settings>('/settings', form)); toast('Settings saved'); }); }}>
         <div className="fields">
           <TextField en="Business name" ur="کاروبار کا نام" value={form.businessName} onChange={set('businessName')} required />
-          <TextField en="Name in Urdu, on the slip" ur="اردو نام" dir="rtl" value={form.businessNameUrdu} onChange={set('businessNameUrdu')} />
+          <TextField en="Name in Urdu" ur="اردو نام" hint="On the slip it is followed by the town phase" dir="rtl" value={form.businessNameUrdu} onChange={set('businessNameUrdu')} />
+          <TextField en="Receipt heading" ur="رسید کا نام" dir="rtl" value={form.receiptTitle} onChange={set('receiptTitle')} />
+          <TextField en="Heading, second part" ur="نام کا دوسرا حصہ" dir="rtl" value={form.receiptTitleEnd} onChange={set('receiptTitleEnd')} />
+          <TextField en="Company under the logo" ur="کمپنی کا نام" dir="rtl" value={form.companyName} onChange={set('companyName')} />
+          <TextField en="Line under the company" ur="کمپنی کی لائن" dir="rtl" value={form.companyTagline} onChange={set('companyTagline')} />
           <TextField en="Phone" ur="فون" value={form.phone} onChange={set('phone')} />
           <TextField en="Address" ur="پتہ" dir="auto" value={form.address} onChange={set('address')} />
         </div>
-        <Field en="Receipt terms" ur="رسید کی شرائط" hint="Printed at the bottom of every slip, one term per line">
+        <Field en="Receipt terms" ur="رسید کی شرائط" hint="Printed on every slip. The part that starts with نوٹ is printed as the blue note">
           <textarea dir="rtl" rows={6} value={form.receiptTerms} onChange={(event) => set('receiptTerms')(event.target.value)} />
         </Field>
         <FormError message={error} />
